@@ -29,8 +29,6 @@ Your shortcut answers set the integrity mode, which is what the auditor enforces
 | `demo` | Also blocks copying core logic from open source, handing the core off to an external tool, and reading tests to reverse the expected answer |
 | `benchmark` | From scratch, language standard library only. You get this if you rule out all four shortcuts |
 
-Small correction to the video: I say "development, demo or production mode." The third mode in the docs is `benchmark`.
-
 ### 3. The prompt file
 
 From the interview, the agent writes a prompt artifact that sets the parameters for the whole run. You edit it and approve it once. After that you can go hands off. Nothing gets built before that approval.
