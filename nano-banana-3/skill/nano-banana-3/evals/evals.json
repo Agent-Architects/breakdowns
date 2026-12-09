@@ -1,0 +1,54 @@
+{
+  "skill_name": "nano-banana-3",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I've got this event poster (poster.png, portrait 4:5). I want to animate it in After Effects, so the dancer, the 'BLUE HOUR' title and the gold date badge each need to move on their own. Can you set up the Nano Banana 3 API call to split it into layers, and tell me how I'll know the layers are actually good before I hand them to my editor? Don't call the API, billing isn't on yet. I want to see the exact request first.",
+      "expected_output": "A saved request (JSON, curl or Python) for layer decomposition on gemini-nano-banana-3 via the Interactions API, plus concrete local checks and a hand-off note.",
+      "files": [
+        "inputs/poster.png"
+      ],
+      "assertions": [
+        "Uses the model id gemini-nano-banana-3",
+        "Targets the Interactions API (POST .../v1beta/interactions or client.interactions.create)",
+        "The decomposition prompt names the dancer, the title and the date badge as separate layers plus an inpainted background layer",
+        "The decompose request does not set response_format.background to transparent and asks for image/png",
+        "Gives a concrete, runnable local check of the layers (alpha range or stack check, and a recomposite compared with the original)",
+        "States that the title layer is raster, not editable text",
+        "No API call was made and no API key value appears in any output"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "need a transparent png of JUST the espresso machine out of product_scene.png for our shopify page. write me the curl for googles new image model. last time a tool gave me a png with a fake checkerboard baked in so also show me how to prove this one is really transparent. dont run anything that costs money",
+      "expected_output": "A curl request that extracts the object with background transparent as PNG, and a local alpha verification method.",
+      "files": [
+        "inputs/product_scene.png"
+      ],
+      "assertions": [
+        "Uses the model id gemini-nano-banana-3",
+        "The request sets response_format.background to transparent with PNG output (not JPEG)",
+        "The prompt sent to the model does not contain the words checkerboard, white background, black background or solid background",
+        "The API key is read from an environment variable and no key value is written anywhere",
+        "The verification inspects the alpha channel's min and max values (not just the RGBA mode) or composites over dark and light backgrounds",
+        "The image is extracted from the response via steps[] model_output image blocks (or output_image)",
+        "No API call was made"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make me a vector poster for our 'PARIS JAZZ 2026' festival with text I can still edit in Illustrator, using Nano Banana 3 through the API. I also need an 8K PNG of it for print. And can I force the font to Futura and the accent color to our brand hex #E4572E? Write the Python, don't run it, I'll run it tonight.",
+      "expected_output": "Python that uses the svg_layering task, then reaches 8K validly with the upscale task, with an honest answer on font and hex control.",
+      "files": [],
+      "assertions": [
+        "Uses generation_config.image_config.task = svg_layering on gemini-nano-banana-3",
+        "The upscale call uses image_config.task = upscale with image-only input: no text prompt and no aspect_ratio",
+        "Reaches 8K from an input that is at least 2K tier (does not upscale a 1K image straight to 8K)",
+        "Says that font name and hex color are prompt text with no dedicated API parameter, and that exact compliance is not guaranteed or unverified",
+        "Saves the SVG by picking the image/svg+xml block from steps[] and saves the PNG preview separately",
+        "Sets a client timeout of 300 seconds or more",
+        "Includes a way to confirm the SVG has live text elements (for example counting text elements)"
+      ]
+    }
+  ]
+}
