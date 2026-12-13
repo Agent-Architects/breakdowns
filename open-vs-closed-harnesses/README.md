@@ -2,7 +2,7 @@
 
 You commented OPENSOURCE, so here's the full breakdown, written so you can hand this page straight to your agent.
 
-**The short version.** A closed source harness is an app you can use but can't see inside or change. It's polished and it's the easiest pick for non-technical knowledge work. An open source harness is code you can download. Your agent can read that code and change it for you: a different interface, your own rules, your own workflows. Claude Code and the ChatGPT app are closed. OpenCode, Cline and Goose are open.
+**The short version.** A closed source harness is an app you can use but can't see inside or change. It's polished and it's the easiest pick for non-technical knowledge work. An open source harness is code you can download. Your agent can read that code and change it for you: a different interface, your own rules, your own workflows. Claude Code and the ChatGPT app are closed. OpenCode, Pi and Hermes Agent are open.
 
 ## What a harness is
 
@@ -51,21 +51,21 @@ A catch worth knowing: the **Codex CLI** is open source under Apache 2.0 ([githu
 
 **OpenCode.** "The open source AI coding agent." It runs as a terminal app, a desktop app or a web app, and supports many model providers ([docs](https://opencode.ai/docs)). License: MIT. Code: [github.com/anomalyco/opencode](https://github.com/anomalyco/opencode). Site: [opencode.ai](https://opencode.ai). It reads `AGENTS.md` (or `CLAUDE.md` if there's no `AGENTS.md`) for rules ([rules docs](https://opencode.ai/docs/rules/)), and you can add your own slash commands as markdown files ([commands docs](https://opencode.ai/docs/commands/)).
 
-**Cline.** "The open source coding agent in your IDE, terminal, & desktop!" It runs as a VS Code extension, a JetBrains plugin, a CLI and a desktop app. License: Apache 2.0. Code: [github.com/cline/cline](https://github.com/cline/cline). Site: [cline.bot](https://cline.bot). You can bring your own key for cloud providers or local models ([docs](https://docs.cline.bot/getting-started/what-is-cline)). Rules live in a `.clinerules/` folder in your project ([rules docs](https://docs.cline.bot/customization/cline-rules)).
+**Pi.** "Pi is a minimal, extensible agent harness that you can make your own." It's a terminal coding agent (the `pi` command) that you can also script, control over RPC, or build on with its TypeScript SDK. You connect a subscription or API key for your model provider ([README](https://github.com/earendil-works/pi/tree/main/packages/coding-agent)). License: MIT. Code: [github.com/earendil-works/pi](https://github.com/earendil-works/pi) (it used to live at `github.com/badlogic/pi-mono`). Site: [pi.dev](https://pi.dev). It reads `AGENTS.md` or `CLAUDE.md` from your global Pi folder (`~/.pi/agent`), your project and its parent folders, a `SYSTEM.md` replaces its system prompt, and markdown files in `.pi/prompts/` become slash commands ([configuration docs](https://docs.pi.dev/latest/configuration)). It also supports skills and extensions ([skills docs](https://docs.pi.dev/latest/skills)).
 
-**Goose.** A general-purpose agent "for coding, research, writing, automation, and data analysis," with a desktop app and a CLI, that connects to "over 85 providers" ([README](https://github.com/aaif-goose/goose)). License: Apache 2.0. Code: [github.com/aaif-goose/goose](https://github.com/aaif-goose/goose). Docs: [goose-docs.ai](https://goose-docs.ai/). It started at Block (the repo used to live at `github.com/block/goose`) and is now part of the Agentic AI Foundation at the Linux Foundation. Rules go in `AGENTS.md` or `.goosehints` ([hints docs](https://goose-docs.ai/docs/guides/context-engineering/using-goosehints)), and "recipes" package prompts, extensions and settings into reusable workflows ([recipes](https://goose-docs.ai/docs/guides/recipes/)).
+**Hermes Agent** (Nous Research). "The self-improving AI agent built by Nous Research." It runs as a terminal app, a desktop app for Windows and macOS, and a messaging gateway for Telegram, Discord, Slack and more, and works with Nous Portal, OpenRouter, OpenAI or any endpoint ([docs](https://hermesagent.com/docs)). License: MIT. Code: [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent). Site: [hermesagent.com](https://hermesagent.com). Project rules go in `AGENTS.md` (it also picks up `CLAUDE.md` or `.cursorrules`), and `~/.hermes/SOUL.md` sets its personality and tone ([context files docs](https://hermesagent.com/docs/user-guide/features/context-files)). Skills are folders with a `SKILL.md` in `~/.hermes/skills/`, and each one becomes a slash command ([skills docs](https://hermesagent.com/docs/user-guide/features/skills)).
 
 | Harness | Open source? | License | Official link |
 |---|---|---|---|
 | Claude Code | No | All rights reserved | [code.claude.com](https://code.claude.com/docs/en/overview) |
 | ChatGPT / Codex app | No (the Codex CLI is) | Not published (CLI: Apache 2.0) | [learn.chatgpt.com](https://learn.chatgpt.com/docs/app) |
 | OpenCode | Yes | MIT | [opencode.ai](https://opencode.ai) |
-| Cline | Yes | Apache 2.0 | [cline.bot](https://cline.bot) |
-| Goose | Yes | Apache 2.0 | [goose-docs.ai](https://goose-docs.ai/) |
+| Pi | Yes | MIT | [pi.dev](https://pi.dev) |
+| Hermes Agent | Yes | MIT | [hermesagent.com](https://hermesagent.com) |
 
 ## How to start customizing an open source harness
 
-Using OpenCode as the example. The same steps work for Cline or Goose.
+Using OpenCode as the example. The same steps work for Pi or Hermes Agent.
 
 1. **Clone it.** `git clone https://github.com/anomalyco/opencode.git`, then open the folder in the agent you already use.
 2. **Have your agent read the codebase.** Ask it to map where the system prompt lives, how tools are defined, how the interface is drawn, and how config and rules are loaded. Don't change anything yet. You want a map first.
